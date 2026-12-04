@@ -60,4 +60,24 @@ public class ReservaServiceTest {
                 resultado
         );
     }
+
+    // Caso 3: Validar fecha de reserva inválida
+    @Test
+    void shouldReturnErrorWhenReservationDateIsInvalid() {
+
+        // Preparar
+        String numeroHabitacion = "305";
+        String nombreCliente = "Valeria";
+        LocalDate fechaReserva = LocalDate.now();
+
+        // Ejecutar
+        String resultado = reservaService.registrarReserva(
+                numeroHabitacion,
+                nombreCliente,
+                fechaReserva
+        );
+
+        // Verificar
+        assertEquals("Debe ingresar una fecha valida", resultado);
+    }
 }

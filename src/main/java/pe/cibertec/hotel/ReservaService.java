@@ -22,6 +22,9 @@ public class ReservaService {
         if (!nombreCliente.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ]{4,}")) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
+        if (fechaReserva == null || !fechaReserva.isAfter(LocalDate.now())) {
+            return "Debe ingresar una fecha valida";
+        }
 
         return "El registro ha sido exitoso";
     }
