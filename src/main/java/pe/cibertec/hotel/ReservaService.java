@@ -15,6 +15,12 @@ public class ReservaService {
                                    String nombreCliente,
                                    LocalDate fechaReserva) {
 
+        if (numeroHabitacion == null || numeroHabitacion.isBlank() ||
+                nombreCliente == null || nombreCliente.isBlank() ||
+                fechaReserva == null) {
+            return "Debe ingresar los datos requeridos";
+        }
+
         if (!numeroHabitacion.matches("^[123][0-9]{2}$")) {
             return "Ingrese una habitación valida";
         }
@@ -25,6 +31,8 @@ public class ReservaService {
         if (fechaReserva == null || !fechaReserva.isAfter(LocalDate.now())) {
             return "Debe ingresar una fecha valida";
         }
+
+
 
         return "El registro ha sido exitoso";
     }

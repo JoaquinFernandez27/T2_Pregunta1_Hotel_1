@@ -80,4 +80,23 @@ public class ReservaServiceTest {
         // Verificar
         assertEquals("Debe ingresar una fecha valida", resultado);
     }
+    // Caso 4: Validar campos vacíos
+    @Test
+    void shouldReturnErrorWhenRequiredFieldsAreEmpty() {
+
+        // Preparar
+        String numeroHabitacion = "";
+        String nombreCliente = "Camila";
+        LocalDate fechaReserva = LocalDate.now().plusDays(1);
+
+        // Ejecutar
+        String resultado = reservaService.registrarReserva(
+                numeroHabitacion,
+                nombreCliente,
+                fechaReserva
+        );
+
+        // Verificar
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+    }
 }
