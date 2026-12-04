@@ -99,4 +99,20 @@ public class ReservaServiceTest {
         // Verificar
         assertEquals("Debe ingresar los datos requeridos", resultado);
     }
+
+    // Caso 5: Validar registro exitoso
+    @Test
+    void shouldRegisterReservationSuccessfully() {
+        // Preparar
+        String numeroHabitacion = "312";
+        String nombreCliente = "Rodrigo";
+        LocalDate fechaReserva = LocalDate.now().plusDays(2);
+
+        // Ejecutar
+        String resultado = reservaService.registrarReserva(
+                numeroHabitacion, nombreCliente, fechaReserva);
+
+        // Verificar
+        assertEquals("El registro ha sido exitoso", resultado);
+    }
 }
