@@ -38,4 +38,26 @@ public class ReservaServiceTest {
         // Verificar
         assertEquals("Ingrese una habitación valida", resultado);
     }
+    // Caso 2: Validar nombre del cliente con menos de cuatro caracteres
+    @Test
+    void shouldReturnErrorWhenClientNameIsInvalid() {
+
+        // Preparar
+        String numeroHabitacion = "205";
+        String nombreCliente = "Luz";
+        LocalDate fechaReserva = LocalDate.now().plusDays(1);
+
+        // Ejecutar
+        String resultado = reservaService.registrarReserva(
+                numeroHabitacion,
+                nombreCliente,
+                fechaReserva
+        );
+
+        // Verificar
+        assertEquals(
+                "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
+                resultado
+        );
+    }
 }
